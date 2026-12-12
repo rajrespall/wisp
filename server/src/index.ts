@@ -6,7 +6,6 @@ import express from 'express';
 import helmet from 'helmet';
 import { Server } from 'socket.io';
 import { containsProfanity, getHashedClientIp, verifyTurnstileToken } from './guardrails.js';
-import { notifyWispCreated } from './notify.js';
 import { resolveSongOEmbed } from './oembed.js';
 import { createStore } from './store.js';
 import { WISP_TTL_MS, type Wisp } from './types.js';
@@ -221,7 +220,6 @@ app.post('/api/wisps', async (req, res) => {
     await store.createWisp(wisp);
     io.emit('wisp:created', wisp);
     void broadcastPresence();
-    void notifyWispCreated(wisp);
 
     res.status(201).json({ wisp });
   } catch (err) {

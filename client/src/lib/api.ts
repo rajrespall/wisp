@@ -1,5 +1,6 @@
 import { io, type Socket } from 'socket.io-client';
 import type { DoodleStroke, SongMetadata, Wisp, WispColor } from '../types';
+import { notifyWispCreated } from './notify';
 
 const RAW_API_URL = (import.meta.env.VITE_API_URL as string | undefined)?.trim() || '';
 export const API_BASE = RAW_API_URL.replace(/\/+$/, '');
@@ -69,7 +70,9 @@ export async function createWisp(body: CreateWispPayload): Promise<Wisp> {
   if (!res.ok) {
     throw new Error(data.error || 'Could not drop your wisp.');
   }
-  return data.wisp as Wisp;
+  const wisp = data.wisp as Wisp;
+  void notifyWispCreated(wisp);
+  return wisp;
 }
 
 export async function flagWisp(id: string): Promise<{ ok: boolean; removed: boolean }> {
