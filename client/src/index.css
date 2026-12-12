@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background-color: #f6f3ec;
+    color: #26231f;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.paper-wall-bg {
+  background-color: #f6f3ec;
+  background-image: radial-gradient(#d8d0c0 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@keyframes wisp-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-wisp-enter {
+  animation: wisp-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes gentle-pulse {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+}
+
+.animate-gentle-pulse {
+  animation: gentle-pulse 2.6s ease-in-out infinite;
+}

@@ -1,0 +1,44 @@
+services:
+  # Backend: Node.js + Express + Socket.IO Web Service
+  - type: web
+    name: wisp-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Set this to your Render Static Site URL (e.g. https://wisp-web.onrender.com)
+      - key: CLIENT_ORIGIN
+        sync: false
+      # Set this to your Upstash Redis (rediss://...) or Render Key Value URL
+      - key: REDIS_URL
+        sync: false
+      # Cloudflare Turnstile Secret Key (optional in staging, recommended in prod)
+      - key: TURNSTILE_SECRET_KEY
+        sync: false
+      # Auto-generated random secret for hashing client IPs
+      - key: IP_HASH_SALT
+        generateValue: true
+
+  # Frontend: React + Vite + Tailwind Static Site
+  - type: web
+    name: wisp-web
+    runtime: static
+    rootDir: client
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      # Set this to your Render Web Service URL (e.g. https://wisp-api.onrender.com)
+      - key: VITE_API_URL
+        sync: false
+      # Cloudflare Turnstile Site Key (public)
+      - key: VITE_TURNSTILE_SITE_KEY
+        sync: false
