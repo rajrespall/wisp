@@ -23,6 +23,12 @@ services:
       # Auto-generated random secret for hashing client IPs
       - key: IP_HASH_SALT
         generateValue: true
+      # Optional: ntfy.sh topic (or full URL) for new wisp push notifications
+      - key: NTFY_TOPIC
+        sync: false
+      # Optional: ntfy access token if using a protected topic
+      - key: NTFY_TOKEN
+        sync: false
 
   # Frontend: React + Vite + Tailwind Static Site
   - type: web
